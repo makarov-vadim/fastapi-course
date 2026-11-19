@@ -40,7 +40,7 @@ def verify_access_token(token: str, credentials_exception):
 async def get_current_user(
         token: Annotated[str, Depends(oauth2_scheme)],
         db: Annotated[AsyncSession, Depends(get_async_db)],
-):
+) -> UserORMModel:
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
         detail="Could not validate credentials",
@@ -54,7 +54,7 @@ async def get_current_user(
     if user_orm is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"User with id = {id} was not found"
+            detail=f"User with id = {token_data.id} was not found"
         )
     return user_orm
 

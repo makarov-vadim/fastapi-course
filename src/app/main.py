@@ -1,15 +1,14 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+import uvicorn
 
 from .database import async_engine, BaseORMModel
-from .routers import post, user, auth, vote
+from .routers import posts, users, auths, votes
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # async with async_engine.begin() as conn:
-    #     await conn.run_sync(BaseORMModel.metadata.create_all)
     yield
     await async_engine.dispose()
 
@@ -28,11 +27,20 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(post.router)
-app.include_router(user.router)
-app.include_router(auth.router)
-app.include_router(vote.router)
+app.include_router(posts.router)
+app.include_router(users.router)
+app.include_router(auths.router)
+app.include_router(votes.router)
 
 @app.get("/")
 async def root():
     return {"message": "Hello World ;)"}
+
+
+if __name__ == "__main__":
+    uvicorn.run(
+        "app.main:app",
+        host="0.0.0.0",
+        port=8000,
+        reload=True
+    )

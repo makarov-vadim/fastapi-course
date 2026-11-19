@@ -1,7 +1,8 @@
 from datetime import datetime
 from typing import List, Literal
 
-from pydantic import BaseModel, ConfigDict, RootModel, EmailStr
+from pydantic import BaseModel, ConfigDict, RootModel, EmailStr, Field
+
 
 class TokenSchema(BaseModel):
     access_token: str
@@ -14,11 +15,14 @@ class TokenDataSchema(BaseModel):
 
 class UserBaseSchema(BaseModel):
     email: EmailStr
-    password: str
 
 
 class UserCreateSchema(UserBaseSchema):
-    pass
+    password: str
+
+
+class UserDataSchema(UserBaseSchema):
+    hashed_password: str
 
 
 class UserUpdateSchema(UserBaseSchema):
@@ -81,3 +85,8 @@ class VoteCreateSchema(VoteBaseSchema):
 class VoteResponseSchema(VoteBaseSchema):
     created_at: datetime
 
+
+class PaginationParamsSchema(BaseModel):
+    limit: int = Field(10, ge=10, le=100, description="Кол-во элементов на странице")
+    offset: int = Field(0, ge=0, description="Смещение для пагинации")
+    search: str | None = Field(None, min_length=2, max_length=100, description="Поисковый запрос")

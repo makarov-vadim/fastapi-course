@@ -20,11 +20,13 @@ test_engine = create_async_engine(
 
 @pytest.fixture(scope="session", autouse=True)
 async def setup_test_db():
-    async with test_engine.begin() as conn:
+    async with test_engine.connect() as conn:
         await conn.run_sync(BaseORMModel.metadata.create_all)
+        await conn.commit()
     yield
-    async with test_engine.begin() as conn:
+    async with test_engine.connect() as conn:
         await conn.run_sync(BaseORMModel.metadata.drop_all)
+        await conn.commit()
 
 
 @pytest.fixture

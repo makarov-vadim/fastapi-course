@@ -1,7 +1,7 @@
 from datetime import datetime
 
 from sqlalchemy import text, DateTime, ForeignKey
-from sqlalchemy.orm import Mapped, mapped_column, relationships, relationship
+from sqlalchemy.orm import Mapped, mapped_column, relationships, relationship, query_expression
 
 from .database import BaseORMModel
 
@@ -39,6 +39,7 @@ class PostORMModel(BaseORMModel):
     )
 
     user: Mapped[UserORMModel] = relationship(lazy="selectin")
+    vote_count: Mapped[int | None] = query_expression()
 
 
 class VoteORMModel(BaseORMModel):

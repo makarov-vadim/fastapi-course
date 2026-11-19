@@ -1,5 +1,3 @@
-# syntax=docker/dockerfile:1
-
 # --- Этап сборки (Builder) ---
 FROM python:3.13-slim-bookworm AS builder
 
@@ -31,7 +29,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # --- Этап запуска (Runtime) ---
 FROM python:3.13-slim-bookworm AS runtime
 
-# Создаем非-root пользователя для безопасности
+# Создаем -root пользователя для безопасности
 RUN useradd --create-home --uid 1000 appuser
 
 WORKDIR /app
@@ -50,4 +48,4 @@ USER appuser
 EXPOSE 8000
 
 # Команда запуска (замените main:app на ваш модуль)
-CMD ["uvicorn", "src.app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["python", "-m", "src.app.main"]
